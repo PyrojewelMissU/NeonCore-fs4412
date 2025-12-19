@@ -1,0 +1,612 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Widget</class>
+ <widget class="QWidget" name="Widget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>赛博朋克控制台 - Cyber Control Panel</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="qrc.qrc">
+    <normaloff>:/icons/ai_robot.svg</normaloff>:/icons/ai_robot.svg</iconset>
+  </property>
+
+  <!-- 主标题 -->
+  <widget class="QLabel" name="label_title">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>10</y>
+     <width>400</width>
+     <height>50</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>CYBER CONTROL PANEL</string>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>20</pointsize>
+     <weight>75</weight>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string>color: #ff00ff;</string>
+   </property>
+  </widget>
+
+  <!-- 状态栏 -->
+  <widget class="QLabel" name="label_status">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>760</y>
+     <width>1160</width>
+     <height>30</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>状态：就绪</string>
+   </property>
+   <property name="styleSheet">
+    <string>color: #00ff00; background-color: rgba(10, 20, 40, 0.8); padding: 5px; border: 1px solid #00ffff;</string>
+   </property>
+  </widget>
+
+  <!-- Tab Widget 主功能区 -->
+  <widget class="QTabWidget" name="tabWidget">
+   <property name="geometry">
+    <rect>
+     <x>20</x>
+     <y>70</y>
+     <width>1160</width>
+     <height>680</height>
+    </rect>
+   </property>
+   <property name="currentIndex">
+    <number>0</number>
+   </property>
+
+   <!-- Tab 1: AI聊天 -->
+   <widget class="QWidget" name="tab_ai_chat">
+    <attribute name="title">
+     <string>🤖 AI聊天</string>
+    </attribute>
+
+    <!-- AI聊天显示区 -->
+    <widget class="QTextEdit" name="textEdit_ai_chat">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>10</y>
+       <width>1120</width>
+       <height>510</height>
+      </rect>
+     </property>
+     <property name="readOnly">
+      <bool>true</bool>
+     </property>
+     <property name="placeholderText">
+      <string>AI对话将在这里显示...</string>
+     </property>
+    </widget>
+
+    <!-- AI输入框 -->
+    <widget class="QLineEdit" name="lineEdit_ai_input">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>540</y>
+       <width>950</width>
+       <height>50</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>输入您的消息... (按Enter发送)</string>
+     </property>
+    </widget>
+
+    <!-- AI发送按钮 -->
+    <widget class="QPushButton" name="btn_ai_send">
+     <property name="geometry">
+      <rect>
+       <x>970</x>
+       <y>540</y>
+       <width>80</width>
+       <height>50</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>发送</string>
+     </property>
+     <property name="icon">
+      <iconset resource="qrc.qrc">
+       <normaloff>:/icons/send.svg</normaloff>:/icons/send.svg</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>24</width>
+       <height>24</height>
+      </size>
+     </property>
+    </widget>
+
+    <!-- AI清空按钮 -->
+    <widget class="QPushButton" name="btn_ai_clear">
+     <property name="geometry">
+      <rect>
+       <x>1060</x>
+       <y>540</y>
+       <width>80</width>
+       <height>50</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>清空</string>
+     </property>
+     <property name="icon">
+      <iconset resource="qrc.qrc">
+       <normaloff>:/icons/clear.svg</normaloff>:/icons/clear.svg</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>24</width>
+       <height>24</height>
+      </size>
+     </property>
+    </widget>
+   </widget>
+
+   <!-- Tab 2: 语音识别 -->
+   <widget class="QWidget" name="tab_voice">
+    <attribute name="title">
+     <string>🎤 语音识别</string>
+    </attribute>
+
+    <!-- 语音识别结果显示 -->
+    <widget class="QTextEdit" name="textEdit">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>80</y>
+       <width>1120</width>
+       <height>440</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>语音识别结果将在这里显示...</string>
+     </property>
+    </widget>
+
+    <!-- 录音按钮 -->
+    <widget class="QPushButton" name="PB_audio_Sel">
+     <property name="geometry">
+      <rect>
+       <x>430</x>
+       <y>10</y>
+       <width>280</width>
+       <height>60</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>按下录音</string>
+     </property>
+     <property name="icon">
+      <iconset resource="qrc.qrc">
+       <normaloff>:/icons/voice.svg</normaloff>:/icons/voice.svg</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>32</width>
+       <height>32</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>14</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+    </widget>
+   </widget>
+
+   <!-- Tab 3: 硬件控制 -->
+   <widget class="QWidget" name="tab_hardware">
+    <attribute name="title">
+     <string>⚙️ 硬件控制</string>
+    </attribute>
+
+    <!-- LED控制组 -->
+    <widget class="QGroupBox" name="groupBox_led">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>10</y>
+       <width>550</width>
+       <height>300</height>
+      </rect>
+     </property>
+     <property name="title">
+      <string>LED 灯控制</string>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>12</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+
+     <!-- LED全开 -->
+     <widget class="QPushButton" name="btn_led_on">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>40</y>
+        <width>240</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>LED 全开</string>
+      </property>
+      <property name="icon">
+       <iconset resource="qrc.qrc">
+        <normaloff>:/icons/led.svg</normaloff>:/icons/led.svg</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>32</width>
+        <height>32</height>
+       </size>
+      </property>
+     </widget>
+
+     <!-- LED全关 -->
+     <widget class="QPushButton" name="btn_led_off">
+      <property name="geometry">
+       <rect>
+        <x>280</x>
+        <y>40</y>
+        <width>240</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>LED 全关</string>
+      </property>
+      <property name="icon">
+       <iconset resource="qrc.qrc">
+        <normaloff>:/icons/led.svg</normaloff>:/icons/led.svg</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>32</width>
+        <height>32</height>
+       </size>
+      </property>
+     </widget>
+
+     <!-- LED流水灯 -->
+     <widget class="QPushButton" name="btn_led_flow">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>120</y>
+        <width>240</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>流水灯</string>
+      </property>
+      <property name="icon">
+       <iconset resource="qrc.qrc">
+        <normaloff>:/icons/led.svg</normaloff>:/icons/led.svg</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>32</width>
+        <height>32</height>
+       </size>
+      </property>
+     </widget>
+
+     <!-- LED呼吸灯 -->
+     <widget class="QPushButton" name="btn_led_breath">
+      <property name="geometry">
+       <rect>
+        <x>280</x>
+        <y>120</y>
+        <width>240</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>呼吸灯</string>
+      </property>
+      <property name="icon">
+       <iconset resource="qrc.qrc">
+        <normaloff>:/icons/led.svg</normaloff>:/icons/led.svg</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>32</width>
+        <height>32</height>
+       </size>
+      </property>
+     </widget>
+
+     <!-- 兼容旧按钮1 -->
+     <widget class="QPushButton" name="pushButton">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>200</y>
+        <width>150</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>LED 0</string>
+      </property>
+      <property name="icon">
+       <iconset resource="qrc.qrc">
+        <normaloff>:/new/prefix1/images/a (1).png</normaloff>:/new/prefix1/images/a (1).png</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>32</width>
+        <height>32</height>
+       </size>
+      </property>
+     </widget>
+
+     <!-- 兼容旧按钮2 -->
+     <widget class="QPushButton" name="pushButton_2">
+      <property name="geometry">
+       <rect>
+        <x>190</x>
+        <y>200</y>
+        <width>150</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>LED 1</string>
+      </property>
+     </widget>
+
+     <!-- 兼容旧按钮3 -->
+     <widget class="QPushButton" name="pushButton_3">
+      <property name="geometry">
+       <rect>
+        <x>360</x>
+        <y>200</y>
+        <width>150</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>LED 2</string>
+      </property>
+     </widget>
+    </widget>
+
+    <!-- 音乐控制组 -->
+    <widget class="QGroupBox" name="groupBox_music">
+     <property name="geometry">
+      <rect>
+       <x>580</x>
+       <y>10</y>
+       <width>550</width>
+       <height>300</height>
+      </rect>
+     </property>
+     <property name="title">
+      <string>音乐/蜂鸣器控制</string>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>12</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+
+     <!-- 播放音乐 -->
+     <widget class="QPushButton" name="btn_music_play">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>80</y>
+        <width>240</width>
+        <height>80</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>播放音乐</string>
+      </property>
+      <property name="icon">
+       <iconset resource="qrc.qrc">
+        <normaloff>:/icons/music.svg</normaloff>:/icons/music.svg</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>40</width>
+        <height>40</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>14</pointsize>
+        <weight>75</weight>
+        <bold>true</bold>
+       </font>
+      </property>
+     </widget>
+
+     <!-- 停止音乐 -->
+     <widget class="QPushButton" name="btn_music_stop">
+      <property name="geometry">
+       <rect>
+        <x>280</x>
+        <y>80</y>
+        <width>240</width>
+        <height>80</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>停止音乐</string>
+      </property>
+      <property name="icon">
+       <iconset resource="qrc.qrc">
+        <normaloff>:/icons/music.svg</normaloff>:/icons/music.svg</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>40</width>
+        <height>40</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>14</pointsize>
+        <weight>75</weight>
+        <bold>true</bold>
+       </font>
+      </property>
+     </widget>
+    </widget>
+
+    <!-- 传感器控制组 -->
+    <widget class="QGroupBox" name="groupBox_sensor">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>320</y>
+       <width>550</width>
+       <height>300</height>
+      </rect>
+     </property>
+     <property name="title">
+      <string>传感器数据</string>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>12</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+
+     <!-- 读取传感器按钮 -->
+     <widget class="QPushButton" name="btn_sensor_read">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>40</y>
+        <width>240</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>读取传感器</string>
+      </property>
+      <property name="icon">
+       <iconset resource="qrc.qrc">
+        <normaloff>:/icons/sensor.svg</normaloff>:/icons/sensor.svg</iconset>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>32</width>
+        <height>32</height>
+       </size>
+      </property>
+     </widget>
+
+     <!-- 传感器数据显示 -->
+     <widget class="QTextEdit" name="textEdit_sensor">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>120</y>
+        <width>500</width>
+        <height>160</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="placeholderText">
+       <string>传感器数据将在这里显示...</string>
+      </property>
+     </widget>
+    </widget>
+
+    <!-- 串口日志组 -->
+    <widget class="QGroupBox" name="groupBox_serial">
+     <property name="geometry">
+      <rect>
+       <x>580</x>
+       <y>320</y>
+       <width>550</width>
+       <height>300</height>
+      </rect>
+     </property>
+     <property name="title">
+      <string>串口通信日志</string>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>12</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+
+     <!-- 串口日志显示 -->
+     <widget class="QTextEdit" name="textEdit_serial_log">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>40</y>
+        <width>500</width>
+        <height>240</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="placeholderText">
+       <string>串口通信记录...</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+
+  </widget>
+
+ </widget>
+ <resources>
+  <include location="qrc.qrc"/>
+ </resources>
+ <connections>
+  <!-- AI聊天输入框回车发送 -->
+  <connection>
+   <sender>lineEdit_ai_input</sender>
+   <signal>returnPressed()</signal>
+   <receiver>btn_ai_send</receiver>
+   <slot>click()</slot>
+  </connection>
+ </connections>
+</ui>

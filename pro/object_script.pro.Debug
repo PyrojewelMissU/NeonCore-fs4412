@@ -1,0 +1,12 @@
+debug/aichat.o
+debug/audiocapture.o
+debug/httppost.o
+debug/main.o
+debug/serialport.o
+debug/widget.o
+debug/qrc_qrc.o
+debug/moc_aichat.o
+debug/moc_audiocapture.o
+debug/moc_httppost.o
+debug/moc_serialport.o
+debug/moc_widget.o

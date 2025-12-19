@@ -1,0 +1,19 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>images/a (1).png</file>
+        <file>images/a (2).png</file>
+        <file>images/a (3).png</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file>icons/ai_robot.svg</file>
+        <file>icons/send.svg</file>
+        <file>icons/led.svg</file>
+        <file>icons/music.svg</file>
+        <file>icons/sensor.svg</file>
+        <file>icons/voice.svg</file>
+        <file>icons/clear.svg</file>
+    </qresource>
+    <qresource prefix="/">
+        <file>cyberpunk.qss</file>
+    </qresource>
+</RCC>

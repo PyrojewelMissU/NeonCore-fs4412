@@ -1,0 +1,21 @@
+<!-- LED灯图标 - 赛博朋克风格 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="ledGlow">
+      <stop offset="0%" style="stop-color:#ff00ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ff00ff;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#ff00ff;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  <!-- 发光效果 -->
+  <circle cx="32" cy="24" r="16" fill="url(#ledGlow)"/>
+  <!-- LED灯泡 -->
+  <circle cx="32" cy="24" r="10" fill="none" stroke="#ff00ff" stroke-width="2"/>
+  <circle cx="32" cy="24" r="6" fill="#ff00ff"/>
+  <!-- 灯座 -->
+  <rect x="28" y="34" width="8" height="4" fill="#00ffff"/>
+  <rect x="26" y="38" width="12" height="3" fill="#00ffff"/>
+  <!-- 引脚 -->
+  <line x1="30" y1="41" x2="30" y2="52" stroke="#00ffff" stroke-width="2"/>
+  <line x1="34" y1="41" x2="34" y2="52" stroke="#00ffff" stroke-width="2"/>
+</svg>

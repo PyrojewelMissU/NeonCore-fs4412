@@ -1,0 +1,12 @@
+release/aichat.o
+release/audiocapture.o
+release/httppost.o
+release/main.o
+release/serialport.o
+release/widget.o
+release/qrc_qrc.o
+release/moc_aichat.o
+release/moc_audiocapture.o
+release/moc_httppost.o
+release/moc_serialport.o
+release/moc_widget.o

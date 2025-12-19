@@ -1,0 +1,83 @@
+#include "widget.h"
+#include "ui_widget.h"
+
+#include <QDebug>
+//加入json解析头文件
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+
+Widget::Widget(QWidget *parent)
+    : QWidget(parent)
+    , ui(new Ui::Widget)
+{
+    ui->setupUi(this);
+    //实例化对象
+    myser = new Serialport;
+    myser->openser();
+
+    paudio = new audiocapture;
+
+    myhttp = new httppost;
+}
+
+Widget::~Widget()
+{
+    delete ui;
+}
+
+
+void Widget::on_pushButton_clicked()
+{
+    myser->writetoA9("1");
+}
+
+void Widget::on_pushButton_2_clicked()
+{
+    myser->writetoA9("2");
+}
+
+void Widget::on_pushButton_3_clicked()
+{
+    myser->writetoA9("3");
+}
+
+//按下按钮执行的功能
+void Widget::on_PB_audio_Sel_pressed()
+{
+    ui->PB_audio_Sel->setText("松开结束");
+    paudio->startCapture("F://1.pcm");
+
+}
+//松开按钮执行的功能
+void Widget::on_PB_audio_Sel_released()
+{
+    ui->PB_audio_Sel->setText("按下录音");
+    paudio->stopCapture();
+
+    QString path = "F://1.pcm";
+      if(path.isEmpty())
+      {
+          QMessageBox::information(this,"notice","open file null","ok");
+          return;
+      }
+      QFile file(path);
+      if(!file.open(QIODevice::ReadOnly))
+      {
+          QMessageBox::warning(this, "notice", "failed to open file", "ok");
+          return;
+      }
+      QByteArray pcmData = file.readAll();
+      QString speechBase64 = pcmData.toBase64();
+      int len = pcmData.size();
+      QString result = myhttp->speechRecognize("FDpBlcgaAt3sBGuPEb8Qk92D8vnkJwII",speechBase64,len);
+      qDebug() << result;
+
+
+      QByteArray data = result.toUtf8();
+      QJsonDocument doc = QJsonDocument::fromJson(data);
+      QJsonObject obj = doc.object();
+      QJsonArray array = obj["result"].toArray();
+      QString res = array.at(0).toString();
+      ui->textEdit->append(res);
+}
